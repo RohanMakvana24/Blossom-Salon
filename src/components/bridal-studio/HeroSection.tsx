@@ -159,7 +159,7 @@ export function HeroSection({ onOpenContact,revealToken=0 }: HeroSectionProps) {
     <section
       id="home"
       aria-label="Interactive bridal styling studio"
-      className={`bridal-studio relative min-h-screen lg:h-screen flex flex-col justify-between transition-colors duration-700 overflow-hidden ${heroTintBg}`}
+      className={`bridal-studio relative min-h-screen lg:h-screen flex flex-col justify-between transition-colors duration-700 overflow-hidden ${heroTintBg}${revealToken > 0 ? ' blossom-hero-handoff' : ''}`}
       style={{ overflowX: 'clip' }}
     >
       {/* Subtle Studio Camera Flash Overlay on Snap Look */}

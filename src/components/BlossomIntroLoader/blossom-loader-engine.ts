@@ -22,9 +22,9 @@ export const LOADER_TIMELINE = {
   /** Total duration of visual animation before fade-out begins (seconds) */
   HOLD_END: 5.05,
   /** Full duration including veil dissolve (seconds) */
-  TOTAL_DURATION: 5.68,
+  TOTAL_DURATION: 6,
   /** Time when Hero reveal welcome triggers so navbar & hero settle seamlessly */
-  HERO_HANDOFF_TIME: 5.12,
+  HERO_HANDOFF_TIME: 5.05,
 } as const;
 
 export const BIG_ORB_SCALE = 1.66;
@@ -259,7 +259,7 @@ export function computeTimelineState(t: number): TimelineVisualState {
       ? -0.2 + easeInOutCubic((t - 4.32) / 0.8) * 1.45
       : -1;
 
-  // Act 6: Seamless fade-out into BridalHero (5.05s -> 5.68s)
+  // Act 6: Dissolve into BridalHero.
   const exitProgress = easeInOutCubic(
     clamp01(
       (t - LOADER_TIMELINE.HOLD_END) /

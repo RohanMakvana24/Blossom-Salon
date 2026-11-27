@@ -17,7 +17,7 @@
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
 
 .blossom-loader-canvas {
@@ -38,6 +38,7 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  transform: translateY(var(--blossom-logo-lift, 0px)) scale(var(--blossom-logo-scale, 1));
 }
 
 .blossom-loader-svg {
@@ -93,6 +94,24 @@
 
 .bnav.loader-nav-hidden * {
   pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blossom-hero-handoff {
+    animation: blossom-hero-arrive 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes blossom-hero-arrive {
+    from {
+      opacity: 0.72;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

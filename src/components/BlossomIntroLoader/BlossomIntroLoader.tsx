@@ -184,6 +184,14 @@ export function BlossomIntroLoader({
     const startTime = performance.now();
     let rafId = 0;
 
+    const blendIntoHero = (progress: number) => {
+      const overlay = overlayRef.current;
+      if (!overlay) return;
+      overlay.style.opacity = String(1 - progress);
+      overlay.style.setProperty('--blossom-logo-lift', `${-24 * progress}px`);
+      overlay.style.setProperty('--blossom-logo-scale', String(1 + 0.035 * progress));
+    };
+
     const frame = (now: number) => {
       const currentLayout = layoutRef.current;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -191,9 +199,7 @@ export function BlossomIntroLoader({
       // Fast graceful exit if user clicked Skip
       if (skippingRef.current) {
         const skipP = clamp01((now - skipStartRef.current) / 360);
-        if (overlayRef.current) {
-          overlayRef.current.style.opacity = String(1 - easeOutCubic(skipP));
-        }
+        blendIntoHero(easeOutCubic(skipP));
         if (skipP >= 1) {
           triggerComplete();
           return;
@@ -350,14 +356,7 @@ export function BlossomIntroLoader({
       }
 
       // 7. Act 6: Seamless veil dissolve into the BridalHero
-      if (overlayRef.current) {
-        const fadeOut = 1 - state.exitProgress;
-        overlayRef.current.style.opacity = fadeOut.toFixed(4);
-        overlayRef.current.style.transform =
-          state.exitProgress > 0
-            ? `scale(${(1 + state.exitProgress * 0.032).toFixed(4)})`
-            : 'none';
-      }
+      blendIntoHero(state.exitProgress);
 
       if (t >= LOADER_TIMELINE.TOTAL_DURATION) {
         triggerComplete();
