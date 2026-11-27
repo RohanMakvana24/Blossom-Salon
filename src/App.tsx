@@ -7,7 +7,7 @@ import { whatsappEnquiry } from '@/lib/salon-contact'
  */
 
 import { SalonNavbar } from "@/components/ui/salon-navbar"
-import { BlossomCurtainReveal } from "@/components/BlossomCurtainReveal"
+import { BlossomIntroLoader } from "@/components/BlossomIntroLoader"
 import { BridalHero } from "@/components/bridal-hero"
 import { SalonCombos } from "@/components/salon-combos"
 import { SalonServices } from "@/components/salon-services"
@@ -42,18 +42,33 @@ function InitialHashScroll() {
 }
 
 export default function App() {
-  const [skipIntro] = useState(()=>Boolean(window.location.hash && window.location.hash !== '#home'));
-  const [heroReveal,setHeroReveal]=useState(0);
-  const [navbarReady,setNavbarReady]=useState(skipIntro);
-  const onCurtainProgress=useCallback((progress:number)=>setNavbarReady(progress>=.85),[]);
-  const welcomeHero=useCallback(()=>{setNavbarReady(true);setHeroReveal(value=>value+1)},[]);
+  const [skipIntro] = useState(() => Boolean(window.location.hash && window.location.hash !== '#home'))
+  const [loaderMounted, setLoaderMounted] = useState(!skipIntro)
+  const [heroReveal, setHeroReveal] = useState(0)
+  const [navbarReady, setNavbarReady] = useState(skipIntro)
+
+  const handleLoaderHandoff = useCallback(() => {
+    setNavbarReady(true)
+    setHeroReveal((value) => value + 1)
+  }, [])
+
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderMounted(false)
+  }, [])
+
   return (
     <ThemeProvider defaultTheme="light">
       <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
         <InitialHashScroll />
-        <SalonNavbar className={navbarReady ? undefined : "curtain-nav-hidden"} inert={!navbarReady || undefined} />
+        {loaderMounted && (
+          <BlossomIntroLoader
+            onHandoff={handleLoaderHandoff}
+            onComplete={handleLoaderComplete}
+          />
+        )}
+        <SalonNavbar className={navbarReady ? undefined : "loader-nav-hidden"} inert={!navbarReady || undefined} />
         <main>
-          {skipIntro ? <BridalHero /> : <BlossomCurtainReveal modelUrl="" scrollDistance="125vh" onProgressChange={onCurtainProgress} onReveal={welcomeHero}><BridalHero revealToken={heroReveal} /></BlossomCurtainReveal>}
+          <BridalHero revealToken={heroReveal} />
           <SalonServices />
           <BridalRunwaySection onOpenContact={note=>window.open(whatsappEnquiry(note || "Hello Blossom, I would like to book a bridal look."), "_blank", "noopener,noreferrer")} />
           <SalonApothecary />

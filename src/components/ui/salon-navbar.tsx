@@ -49,18 +49,18 @@ export function SalonNavbar({
   /* ---- scroll state ---------------------------------------------------- */
   React.useEffect(() => {
     const onScroll = () => {
-      const curtain=document.querySelector<HTMLElement>('[data-curtain-scroll-end]');
-      const introEnd=Number(curtain?.dataset.curtainScrollEnd || 0);
-      const pageScroll=Math.max(0,window.scrollY-introEnd);
-      setScrolled(pageScroll>24);
-      const total=Math.max(1,document.documentElement.scrollHeight-window.innerHeight-introEnd);
-      scrollYProgress.set(Math.min(1,pageScroll/total));
+      const pageScroll = Math.max(0, window.scrollY)
+      setScrolled(pageScroll > 24)
+      const total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      scrollYProgress.set(Math.min(1, pageScroll / total))
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("curtain-layout",onScroll);
-    window.addEventListener("resize",onScroll);
-    return () => {window.removeEventListener("scroll",onScroll);window.removeEventListener("curtain-layout",onScroll);window.removeEventListener("resize",onScroll)}
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
   }, [scrollYProgress])
 
   /* ---- which section is on screen ------------------------------------- */
