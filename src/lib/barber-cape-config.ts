@@ -131,7 +131,7 @@ export function createRealisticCapePanelTexture(panel: 'left' | 'right'): THREE.
   if (typeof document === 'undefined') {
     return new THREE.Texture();
   }
-  const texture = new THREE.TextureLoader().load('/images/chadar-black-pink.jpg');
+  const texture = new THREE.TextureLoader().load('/images/chadar-black-pink.webp');
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }

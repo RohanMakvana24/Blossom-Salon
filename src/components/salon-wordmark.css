@@ -1,0 +1,28 @@
+﻿.blossom-signoff{position:relative;min-height:100svh;width:100%;background:#f0e5e9;--color-background:#f0e5e9;--color-foreground:#61334d;--color-border:#925b7526;--color-muted-foreground:#987386;--color-primary:#ac507e}.dark .blossom-signoff{background:#1a1018;--color-background:#1a1018;--color-foreground:#e7b3cf;--color-border:#e7b3cf20;--color-muted-foreground:#b192a4;--color-primary:#e7b3cf}.blossom-signoff .blossom-wordmark{display:flex;align-items:center;min-height:100svh;padding:0;border-top:0;background:radial-gradient(ellipse at 50% 65%,#fff5 0%,transparent 65%),var(--color-background)}.blossom-wordmark .fcf-word{margin:0;flex:none;font-family:'Inter Tight',var(--font-sans);font-weight:600;letter-spacing:-.075em;line-height:1;padding-bottom:.08em;text-shadow:0 2px 1px #ffffff25}.blossom-wordmark .fcf-stage{inset:0}.blossom-wordmark .fcf-haze{height:100px}.blossom-wordmark-placeholder{display:flex;align-items:center;justify-content:center;min-height:100svh;width:100%;overflow:hidden;font-family:'Inter Tight',var(--font-sans);font-size:20.5vw;font-weight:600;letter-spacing:-.075em;color:var(--color-foreground);line-height:1}.blossom-signoff:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:#61334d10;pointer-events:none}@media(max-width:640px){.blossom-signoff,.blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{min-height:85svh}.blossom-wordmark .fcf-word{font-weight:650}}
+/* Keep the single word consistently edge-to-edge while fonts settle. */
+.blossom-wordmark .fcf-word{font-size:22.3vw!important}
+/* Compact branded signoff, using the same serif lettering and lotus as the logo. */
+.blossom-signoff,.blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{min-height:clamp(360px,48vw,680px)}
+.blossom-signoff .blossom-wordmark{align-items:flex-start;padding-top:clamp(48px,7vw,100px)}
+.blossom-wordmark .fcf-word{color:transparent;text-shadow:none}
+.blossom-wordmark .fcf-word-visual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#30202b;pointer-events:none}
+.dark .blossom-wordmark .fcf-word-visual{color:#f7e9f1}
+.blossom-wordmark .fcf-word-visual svg{display:block;width:97%;height:auto}
+.blossom-wordmark-placeholder{align-items:flex-start;padding-top:clamp(48px,7vw,100px);color:#30202b}
+.dark .blossom-wordmark-placeholder{color:#f7e9f1}
+.blossom-wordmark-placeholder svg{width:97%;height:auto}
+@media(max-width:640px){.blossom-signoff,.blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{min-height:360px}.blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{padding-top:48px}}
+
+/* Pointer proximity and tap waves animate each SVG letter independently. */
+.blossom-signoff .fcf-word-visual svg,.blossom-wordmark-placeholder svg{overflow:visible}
+.blossom-signoff .blossom-logo-lettering > path,.blossom-signoff .blossom-logo-lotus{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform}
+.blossom-play{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid #ad718e55;border-radius:99px;background:#fff8fbcc;color:#74354f;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px)}
+.blossom-play span{font-size:21px}.blossom-play:hover{background:#fff;color:#bd2869}.blossom-play:focus-visible{outline:2px solid #bd2869;outline-offset:4px}.dark .blossom-play{background:#301e2bcc;color:#f1c8de}
+@media(prefers-reduced-motion:reduce){.blossom-signoff .blossom-logo-lettering > path,.blossom-signoff .blossom-logo-lotus{transition:none;will-change:auto}}
+/* The resident mascot replaces the static emblem only after WebGL is ready. */
+.blossom-wordmark.fcf-lotus-resident .fcf-word-visual .blossom-logo-lotus{opacity:0}
+@media(max-width:640px){
+  .blossom-signoff,.blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{min-height:clamp(230px,62vw,310px)}
+  .blossom-signoff .blossom-wordmark,.blossom-wordmark-placeholder{padding-top:28px}
+  .blossom-wordmark .fcf-haze{height:55px}
+}

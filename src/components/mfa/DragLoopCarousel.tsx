@@ -34,7 +34,7 @@ const SCATTER = [
   [300, 0], [260, 92], [344, 38], [288, 148], [320, 20], [272, 112], [304, 60], [332, 132],
   [284, 76], [316, 8], [264, 124], [336, 48], [292, 140], [308, 28], [268, 100], [324, 64],
 ]
-const DEFAULT_IMAGES = ['/images/hero-women.jpg', '/images/hero-men.jpg', '/images/hero-kids.jpg']
+const DEFAULT_IMAGES = ['/images/hero-women.webp', '/images/hero-men.webp', '/images/hero-kids.webp']
 
 // A constant-speed row of cards seen through a fixed fisheye lens: cards
 // magnify toward the centre and shrink to the edges, drift on their own, and

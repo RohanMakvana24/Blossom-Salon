@@ -3,13 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import LogoIcon from '@/assets/logo/logo-icon'
 import { SALON_ADDRESS, SALON_MAPS, SALON_PHONE, SALON_TEL, whatsappEnquiry } from '@/lib/salon-contact'
 import './salon-footer.css'
-import { FooterLetterSwap } from './footer-letter-swap'
 
 const links = [
   ['Services', '#our-services'], ['Our artists', '#artists'],
-  ['Combos', '#combos'], ['About Blossom', '#about'],
+  ['Combos', '#combos'],
   ['Gallery', '#gallery'], ['Plan a visit', '#booking'],
-  ['Products', '#services'], ['Good to know', '#faq'],
+  ['Products', '#services'], ['Our locations', '#locations'], ['Follow us', '#social'], ['Good to know', '#faq'],
 ]
 
 export function SalonFooter() {
@@ -72,7 +71,6 @@ export function SalonFooter() {
         <nav className="bf-navigation" aria-label="Footer navigation"><p className="bf-label">TAKE A LOOK AROUND</p><div>{links.map(([label, href]) => <a key={href} href={href}>{label}<ArrowUpRight size={12} /></a>)}</div><a className="bf-whatsapp" href={whatsappEnquiry()} target="_blank" rel="noopener noreferrer">A question? Let’s chat <ArrowUpRight size={14} /></a></nav>
         <div className="bf-contact"><p className="bf-label">A LITTLE CLOSER TO YOU</p><div className="bf-address-card"><div className="bf-address-heading"><span>VISIT BLOSSOM</span><span>01 / RAJKOT</span></div><h3>Find your way<br />to <em>Blossom.</em></h3><address>{SALON_ADDRESS}</address><div className="bf-address-actions"><a href={SALON_MAPS} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={13} /></a><button type="button" onClick={copyAddress} aria-label="Copy salon address">{copyState === 'copied' ? <Check size={13} /> : <Copy size={13} />}<span>{copyState === 'copied' ? 'Copied' : 'Copy'}</span></button></div><span className="bf-copy-status" role="status">{copyState === 'copied' ? 'Address copied.' : copyState === 'failed' ? 'Select the address above to copy it.' : ''}</span></div><a href={SALON_TEL} className="bf-phone"><span className="bf-phone-icon"><Phone size={15} /></span><span><small>CALL THE SALON</small>{SALON_PHONE}</span><ArrowUpRight size={15} /></a></div>
       </div>
-      <FooterLetterSwap />
       <div className="bf-bottom"><p>© {year} Blossom Family Salon.</p><span>Made for your kind of beautiful.</span><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top <span><ArrowUp size={14} /></span></button></div>
     </div>
   </footer>

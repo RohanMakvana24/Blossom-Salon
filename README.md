@@ -1,4 +1,4 @@
-# Blossom-salon
+# Blossom-Salon
 
 Blossom Family Salon website built with React, TypeScript and Vite.
 

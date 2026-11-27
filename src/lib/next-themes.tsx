@@ -9,10 +9,10 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   setTheme: () => {},
-  resolvedTheme: 'dark',
-  systemTheme: 'dark',
+  resolvedTheme: 'light',
+  systemTheme: 'light',
 });
 
 export interface ThemeProviderProps {
@@ -23,7 +23,7 @@ export interface ThemeProviderProps {
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultTheme = 'light',
   storageKey = 'vengeance-ui-theme',
 }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<string>(() => {

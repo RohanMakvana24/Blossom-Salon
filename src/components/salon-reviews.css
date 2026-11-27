@@ -1,0 +1,20 @@
+.salon-reviews-globe{
+  --background:#fff;--foreground:#171217;--muted-foreground:#807780;--border:#e6e2e5;--card:#fff;--card-foreground:#171217;--muted:#f5f3f5;
+  --chart-1:#ee8750;--chart-2:#147d88;--chart-3:#ae4f7b;--chart-4:#eeb000;--chart-5:#00a599;
+  padding:68px 0;scroll-margin-top:90px;font-family:var(--font-sans);
+}
+.dark .salon-reviews-globe{--background:#100d12;--foreground:#f9f4f8;--muted-foreground:#b7a8b4;--border:#3b303c;--card:#1b161e;--card-foreground:#f9f4f8;--muted:#302632}
+.salon-reviews-globe h2{max-width:570px;font-weight:600;letter-spacing:-.045em}
+.br-globe-action{display:inline-flex;justify-content:center;align-items:center;min-height:43px;padding:11px 21px;border-radius:99px;text-decoration:none;font-size:13px;font-weight:600;background:var(--foreground);color:var(--background);transition:opacity .2s}
+.br-globe-action:hover{opacity:.8}.br-globe-action:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}
+@media(max-width:619px){.salon-reviews-globe{padding:36px 0}.salon-reviews-globe h2{font-size:29px;line-height:1.12;max-width:360px}.salon-reviews-globe header>p:last-of-type{max-width:340px;font-size:12px;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.br-globe-action{transition:none}}
+
+
+.rajkot-map-credit{display:block;text-align:center;font-size:10px;line-height:1.6;color:var(--muted-foreground);padding:0 20px 15px;margin:0}.rajkot-map-credit a{text-decoration:underline;text-underline-offset:2px}
+.salon-reviews-globe[data-layout=wide] h2{font-size:46px;line-height:1.06;max-width:480px;font-weight:500}
+.salon-reviews-globe figure[data-quote-card]{box-shadow:0 14px 45px -32px #35233326;border-radius:19px}
+.salon-reviews-globe figure[data-quote-card] blockquote{font-size:18px;line-height:1.7}
+.salon-reviews-globe [data-pin] img{filter:saturate(.8)}
+@media(max-width:900px) and (min-width:620px){.salon-reviews-globe[data-layout=wide] h2{font-size:34px}}
+@media(max-width:619px){.salon-reviews-globe figure[data-quote-card] blockquote{font-size:15px;line-height:1.7}}

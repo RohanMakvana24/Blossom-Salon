@@ -5,9 +5,9 @@ import { useTheme } from '@/lib/next-themes';
 import './salon-gallery.css';
 
 const collections = [
-  { label: 'The Hair Edit', caption: 'Cuts, colour & a little confidence.', images: ['haircut.png', 'hair-color.png', 'grooming.png'], names: ['Fresh perspective', 'Colour stories', 'The finishing touch'] },
-  { label: 'Beauty Rituals', caption: 'Small details. Beautiful possibilities.', images: ['facial.png', 'nails.png', 'makeup.png'], names: ['A moment to glow', 'At your fingertips', 'Soft glamour'] },
-  { label: 'The Blossom Mood', caption: 'A little inspiration for everyone.', images: ['../hero-kids.jpg', '../hero-men.jpg', '../hero-women.jpg'], names: ['Little moments', 'Effortlessly you', 'In full bloom'] },
+  { label: 'The Hair Edit', caption: 'Cuts, colour & a little confidence.', images: ['haircut.webp', 'hair-color.webp', 'grooming.webp'], names: ['Fresh perspective', 'Colour stories', 'The finishing touch'] },
+  { label: 'Beauty Rituals', caption: 'Small details. Beautiful possibilities.', images: ['facial.webp', 'nails.webp', 'makeup.webp'], names: ['A moment to glow', 'At your fingertips', 'Soft glamour'] },
+  { label: 'The Blossom Mood', caption: 'A little inspiration for everyone.', images: ['../hero-kids.webp', '../hero-men.webp', '../hero-women.webp'], names: ['Little moments', 'Effortlessly you', 'In full bloom'] },
 ].map(collection => ({ ...collection, files: collection.images.map((image, index) => ({ name: collection.names[index], meta: 'Style inspiration', image: image.startsWith('../') ? `/images/${image.slice(3)}` : `/images/services/looks/${image}` })) }));
 
 export function SalonGallery() {
@@ -40,18 +40,15 @@ export function SalonGallery() {
   }, [previewOpen]);
   return <section id="gallery" aria-labelledby="gallery-title" className="bloom-gallery">
     <div className="bloom-gallery-heading">
-      <div><p className="bloom-gallery-eyebrow">● &nbsp; The inspiration archive</p><h2 id="gallery-title">Good looks.<br /><em>Worth keeping.</em></h2></div>
-      <div className="bloom-gallery-intro"><p>A little colour. A fresh perspective. Explore the possibilities inside our curated style folders.</p><span>03 COLLECTIONS &nbsp; ↗ &nbsp; ENDLESS INSPIRATION</span></div>
+      <div><p className="bloom-gallery-eyebrow">● &nbsp; The Blossom lookbook</p><h2 id="gallery-title">Good looks.<br /><em>Worth keeping.</em></h2></div>
+      <div className="bloom-gallery-intro"><p>Find your next signature look. A considered collection of cuts, colour and beauty, filed for a little inspiration.</p><span>03 COLLECTIONS &nbsp; ↗ &nbsp; ENDLESS INSPIRATION</span></div>
     </div>
     <div className="bloom-gallery-desk" ref={desk}>
       <div className="bloom-gallery-collections">{collections.map((collection, index) => <div className="bloom-gallery-collection" key={collection.label}>
         <div className="bloom-gallery-index"><span>0{index + 1}</span><span>STYLE NOTES ↗</span></div>
         <GlassFolder label={collection.label} meta="3 looks · Click to explore" image={collection.files[2].image} files={collection.files} art="none" action="none" tone={resolvedTheme} width={folderWidth} appearDelay={index * 140} open={openFolder === index} onOpenChange={open => setOpenFolder(current => open ? index : current === index ? null : current)} onFileSelect={setActive} />
         <p className="bloom-gallery-caption">{collection.caption}</p>
-        <div className="bloom-gallery-thumbnails" aria-label={`${collection.label} photos`}>
-          {collection.files.map(file => <button type="button" key={file.image} onClick={() => setActive(file)} aria-label={`View ${file.name}`}><img src={file.image} alt={file.name} loading="lazy" /><span>{file.name}</span></button>)}
-        </div>
-        <button type="button" className="bloom-gallery-view" onClick={() => setActive(collection.files[0])}><Images size={15} aria-hidden="true" /> View photos <ArrowRight size={15} aria-hidden="true" /></button>
+        <button type="button" className="bloom-gallery-view" onClick={() => setActive(collection.files[0])}><Images size={15} aria-hidden="true" /> View collection <ArrowRight size={15} aria-hidden="true" /></button>
       </div>)}</div>
       <div className="bloom-gallery-footnote"><span>HOVER TO PEEK · CLICK TO OPEN · SELECT A LOOK</span><p>Illustrative images for inspiration. Actual salon work coming soon.</p></div>
     </div>

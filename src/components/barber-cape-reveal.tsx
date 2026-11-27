@@ -135,7 +135,7 @@ export const BarberCapeReveal: React.FC<BarberCapeRevealProps> = ({ onDismissed 
 
     // Load High-Resolution Photorealistic Black & Pink Jacquard Silk Fabric Texture
     const textureLoader = new THREE.TextureLoader();
-    const realCapeTexture = textureLoader.load('/images/chadar-black-pink.jpg');
+    const realCapeTexture = textureLoader.load('/images/chadar-black-pink.webp');
     realCapeTexture.colorSpace = THREE.SRGBColorSpace;
     realCapeTexture.generateMipmaps = true;
     realCapeTexture.minFilter = THREE.LinearMipmapLinearFilter;

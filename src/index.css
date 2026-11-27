@@ -945,3 +945,13 @@ main > section, footer[id] { scroll-margin-top: 96px; }
 }
 
 /* The Atelier navbar keeps its own styles in components/ui/salon-navbar.css. */
+
+@theme inline {
+  --color-chart-1:var(--chart-1);
+  --color-chart-2:var(--chart-2);
+  --color-chart-3:var(--chart-3);
+  --color-chart-4:var(--chart-4);
+  --color-chart-5:var(--chart-5);
+  --color-card:var(--card);
+  --color-card-foreground:var(--card-foreground);
+}

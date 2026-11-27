@@ -2,10 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react"
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react"
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react"
+import { ArrowUpRight, Phone, X } from "lucide-react"
 
 import LogoIcon from "@/assets/logo/logo-icon"
+import { LivingSalonLogo } from "./living-salon-logo"
 import { SALON_PHONE, SALON_TEL, whatsappEnquiry } from "@/lib/salon-contact"
 import { ThemeToggle } from "@/components/theme-toggle"
 import "./salon-navbar.css"
@@ -18,15 +19,14 @@ const LEFT_LINKS = [
 ]
 
 const RIGHT_LINKS = [
-  { label: "Products", href: "#services" },
+  { label: "Products", href: "#products" },
   { label: "Combos", href: "#combos" },
-  { label: "About", href: "#about" },
 ]
 
 const ALL_LINKS = [...LEFT_LINKS, ...RIGHT_LINKS]
 
 /** Section ids the navbar watches, in page order. */
-const SECTIONS = ["home", "our-services", "services", "combos", "gallery", "about", "booking"]
+const SECTIONS = ["home", "our-services", "products", "services", "combos", "gallery", "booking"]
 
 /** Mobile focus trap: every control inside the drawer, in tab order. */
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -42,18 +42,26 @@ export function SalonNavbar({
   const burgerRef = React.useRef<HTMLButtonElement>(null)
   const closeRef = React.useRef<HTMLButtonElement>(null)
   const drawerRef = React.useRef<HTMLDivElement>(null)
-  const capsuleRef = React.useRef<HTMLDivElement>(null)
 
-  const { scrollYProgress } = useScroll()
+  const scrollYProgress = useMotionValue(0)
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 })
 
   /* ---- scroll state ---------------------------------------------------- */
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      const curtain=document.querySelector<HTMLElement>('[data-curtain-scroll-end]');
+      const introEnd=Number(curtain?.dataset.curtainScrollEnd || 0);
+      const pageScroll=Math.max(0,window.scrollY-introEnd);
+      setScrolled(pageScroll>24);
+      const total=Math.max(1,document.documentElement.scrollHeight-window.innerHeight-introEnd);
+      scrollYProgress.set(Math.min(1,pageScroll/total));
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    window.addEventListener("curtain-layout",onScroll);
+    window.addEventListener("resize",onScroll);
+    return () => {window.removeEventListener("scroll",onScroll);window.removeEventListener("curtain-layout",onScroll);window.removeEventListener("resize",onScroll)}
+  }, [scrollYProgress])
 
   /* ---- which section is on screen ------------------------------------- */
   React.useEffect(() => {
@@ -114,15 +122,6 @@ export function SalonNavbar({
     }
   }, [drawerOpen])
 
-  /* ---- the bloom follows the pointer ----------------------------------- */
-  const onPointerMove = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
-    const el = capsuleRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    el.style.setProperty("--bnav-x", `${((event.clientX - rect.left) / rect.width) * 100}%`)
-    el.style.setProperty("--bnav-y", `${((event.clientY - rect.top) / rect.height) * 100}%`)
-  }, [])
-
   const closeDrawer = React.useCallback(() => setDrawerOpen(false), [])
 
   return (
@@ -134,11 +133,8 @@ export function SalonNavbar({
       >
         <div className="bnav-row">
           <div
-            ref={capsuleRef}
             className="bnav-capsule"
-            onPointerMove={onPointerMove}
           >
-            <span className="bnav-bloom" aria-hidden="true" />
 
             <div className="bnav-main">
               <nav className="bnav-left" aria-label="Primary">
@@ -152,7 +148,7 @@ export function SalonNavbar({
                 className="bnav-brand"
                 aria-label="Blossom Family Salon — back to top"
               >
-                {logo || <LogoIcon variant="auto" />}
+                {logo || <LivingSalonLogo />}
               </Link>
 
               <nav className="bnav-right" aria-label="Secondary">
@@ -183,8 +179,11 @@ export function SalonNavbar({
                 aria-expanded={drawerOpen}
                 aria-controls="salon-nav-drawer"
               >
-                <Menu aria-hidden="true" />
-                <span aria-hidden="true">Menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
+                  <path className="bnav-burger-line" d="M4 6h16" />
+                  <path className="bnav-burger-line" d="M4 12h16" />
+                  <path className="bnav-burger-line" d="M4 18h16" />
+                </svg>
               </button>
 
               <span className="bnav-mobile-tools">

@@ -9,7 +9,7 @@ export function ServiceLookReveal({ id, title, alt }: { id: string; title: strin
   const [full, setFull] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const src = `/images/services/looks/${id}.png`;
+  const src = `/images/services/looks/${id}.webp`;
 
   useEffect(() => { fullRef.current = full; repaint.current(); }, [full]);
   useEffect(() => {

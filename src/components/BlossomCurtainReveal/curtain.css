@@ -1,0 +1,27 @@
+﻿.curtain-overlay{isolation:isolate}
+.curtain-overlay>div:has(canvas){position:absolute!important;inset:0;z-index:1}
+.curtain-fallback{position:absolute;inset:0;display:flex;overflow:hidden;background:#efc2d2}
+.curtain-fallback-panel{position:relative;width:50%;height:100%;overflow:hidden;will-change:transform}
+.curtain-fallback-art{position:absolute;width:200%;height:100%;top:0;background-size:100% 107%;background-position:center top}
+.curtain-fallback-logo{position:absolute;left:28%;top:40%;width:44%;height:24%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#efc2d2,#f8d9e3 32%,#efc3d3 60%,#f4d0dc);box-shadow:0 0 18px 18px #efc2d2aa}
+.curtain-fallback-logo svg{width:94%;height:auto;filter:drop-shadow(0 3px 2px #70213b26)}
+.curtain-skip{position:absolute;right:clamp(20px,3vw,50px);top:max(24px,env(safe-area-inset-top));z-index:4;border:1px solid #793c5650;background:#fff4f33d;color:#582239;backdrop-filter:blur(8px);border-radius:99px;padding:10px 16px;font-size:12px;cursor:pointer}
+.curtain-skip:focus-visible{outline:2px solid #582239;outline-offset:4px}
+.curtain-scroll-chevron{animation:curtain-cue 2.2s ease-in-out infinite}
+@keyframes curtain-cue{50%{transform:translateY(5px);opacity:.5}}
+@media(max-width:720px){.curtain-fallback-logo{left:10%;width:80%}.curtain-skip{top:max(17px,env(safe-area-inset-top));right:17px}.curtain-overlay{height:100lvh!important}}
+@media(prefers-reduced-motion:reduce){.curtain-scroll-chevron{animation:none}}
+.curtain-overlay:has(canvas)>.curtain-fallback{display:none}
+.bnav{transition:opacity .4s ease,visibility .4s ease}
+.curtain-fallback{background:transparent}
+.curtain-fallback-panel{background:#efc2d2}
+/* Once the curtain hands off, the WebGL canvas must also release pointer input. */
+.curtain-overlay.pointer-events-none *{pointer-events:none!important}
+
+/* Cover the largest mobile viewport, including browser toolbar collapse. */
+.curtain-overlay{height:100vh;height:100lvh;overflow:hidden;contain:paint}
+@media(pointer:coarse){html,body{overscroll-behavior-y:none}.curtain-overlay{height:100lvh!important}}
+
+.bnav.curtain-nav-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.bnav.curtain-nav-hidden *{pointer-events:none!important}
+.bnav{transition:opacity .15s ease,visibility .15s ease}

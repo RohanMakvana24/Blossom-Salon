@@ -135,7 +135,7 @@ export default function LogoIcon({
       {/* ===================================================================
           OFFICIAL HOT MAGENTA-PINK LOTUS EMBLEM ("O" — cx: 630, cy: 100)
          =================================================================== */}
-      <g filter={`url(#${uid}-lotus-glow)`}>
+      <g className="blossom-logo-lotus" filter={`url(#${uid}-lotus-glow)`}>
         {/* Main Dimensional Hot-Pink Oval/Circle Badge */}
         <ellipse
           cx="630"

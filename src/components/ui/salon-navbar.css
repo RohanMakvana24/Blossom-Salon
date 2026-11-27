@@ -107,34 +107,6 @@
   content: none;
 }
 
-/* the pointer-following rose bloom */
-.bnav-bloom {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    340px circle at var(--bnav-x, 50%) var(--bnav-y, 50%),
-    rgba(230, 0, 115, 0.11),
-    rgba(168, 118, 214, 0.06) 42%,
-    transparent 70%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-.bnav-capsule:hover .bnav-bloom {
-  opacity: 1;
-}
-.dark .bnav-bloom {
-  background: radial-gradient(
-    340px circle at var(--bnav-x, 50%) var(--bnav-y, 50%),
-    rgba(230, 0, 115, 0.22),
-    rgba(180, 140, 255, 0.08) 42%,
-    transparent 70%
-  );
-}
-
 /* ---- brand medallion ------------------------------------- */
 .bnav-brand {
   grid-column: 2;
@@ -362,9 +334,9 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px 0 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 999px;
   border: 1px solid var(--bnav-line);
   background: var(--bnav-chip);
@@ -387,9 +359,29 @@
   outline-offset: 2px;
 }
 .bnav-burger svg {
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
   stroke-width: 1.9;
+}
+.bnav-burger-line {
+  transform-origin: 12px 12px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+.bnav-burger:is(:hover, :focus-visible) .bnav-burger-line:first-child {
+  transform: translateX(3px) scaleX(0.7);
+}
+.bnav-burger:is(:hover, :focus-visible) .bnav-burger-line:last-child {
+  transform: translateX(-3px) scaleX(0.7);
+}
+.bnav-burger[aria-expanded="true"] .bnav-burger-line:first-child {
+  transform: rotate(45deg) translateY(6px);
+}
+.bnav-burger[aria-expanded="true"] .bnav-burger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.bnav-burger[aria-expanded="true"] .bnav-burger-line:last-child {
+  transform: rotate(-45deg) translateY(-6px);
 }
 
 .bnav-mobile-tools {
@@ -876,8 +868,12 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  .bnav:not([data-scrolled]) .bnav-bloom { display: none; }
   .bnav-burger { border-color: transparent; background: transparent; padding-left: 0; }
   .bnav-mobile-tools { gap: 2px; }
   .bnav-icon-btn { border-color: transparent; background: transparent; }
 }
+/* The navbar wordmark retains its size; the furry resident occupies its pink O. */
+.bnav-living-logo{position:relative;display:inline-flex;align-items:center;line-height:0}
+.bnav-living-logo canvas{position:absolute;left:59.2%;top:50%;width:20%;height:auto;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:0;transition:opacity .25s}
+.bnav-living-logo[data-ready] canvas{opacity:1}
+.bnav-living-logo[data-ready] .blossom-logo-lotus{opacity:0}
